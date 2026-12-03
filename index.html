@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajanda 97</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#000080">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#008080;font:12px/1.3 "MS Sans Serif","Microsoft Sans Serif",Tahoma,Geneva,Arial,sans-serif;color:#000;cursor:default;-webkit-font-smoothing:none;padding:6px}
+button,select,input{font:inherit;color:#000}
+.rs{border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080,inset 1px 1px #dfdfdf;background:#c0c0c0}
+.sk{border:2px solid;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #404040;background:#fff}
+button{background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080;padding:2px 8px;min-height:23px;cursor:pointer}
+button:active{border-color:#404040 #fff #fff #404040;box-shadow:inset 1px 1px #808080;padding:3px 7px 1px 9px}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+select,input[type=date],input[type=search]{background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;min-height:23px;padding:1px 3px}
+input[type=color]{width:26px;height:23px;padding:0;border:2px solid;border-color:#808080 #fff #fff #808080;background:#c0c0c0}
+#win{height:100%;display:flex;flex-direction:column;max-width:1500px;margin:0 auto;padding:3px}
+.title{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;padding:3px 4px;display:flex;align-items:center;gap:6px;font-size:13px;flex:none}
+.title img{width:16px;height:16px}
+.title span{flex:1}
+.title button{min-height:18px;padding:0 5px;font-weight:bold;line-height:14px}
+.bar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px 2px;border-bottom:1px solid #808080;flex:none}
+.bar .sep{width:2px;align-self:stretch;border-left:1px solid #808080;border-right:1px solid #fff;margin:0 3px}
+#dt{font:bold 15px "Times New Roman",Times,serif;padding:0 8px}
+#main{flex:1;display:flex;gap:4px;min-height:0;margin-top:3px}
+#side{width:230px;flex:none;display:flex;flex-direction:column;padding:4px;gap:4px}
+#side h3{margin:0;font-size:12px;background:#000080;color:#fff;padding:2px 4px}
+#tree{flex:1;overflow:auto;padding:3px}
+#tree summary{cursor:pointer;font-weight:bold;padding:2px}
+#tree button.it{display:block;width:100%;text-align:left;background:none;border:1px dotted transparent;box-shadow:none;padding:1px 4px 1px 18px;min-height:0}
+#tree button.it.on{background:#000080;color:#fff}
+#scroll{flex:1;overflow:auto;position:relative}
+#page{position:relative;min-width:900px;min-height:900px}
+.line{background-image:linear-gradient(#8fb0e0 1px,transparent 1px);background-size:100% 24px}
+.grid{background-image:linear-gradient(#a8c0d8 1px,transparent 1px),linear-gradient(90deg,#a8c0d8 1px,transparent 1px);background-size:20px 20px}
+.blk{position:absolute;display:flex;flex-direction:column;resize:both;overflow:hidden;min-width:120px;min-height:60px;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px 0 #000}
+.bt{background:#000080;color:#fff;padding:1px 3px;display:flex;justify-content:space-between;align-items:center;font-weight:bold;cursor:move;touch-action:none;flex:none}
+.bt i{display:flex;gap:2px}
+.bt button{min-height:14px;padding:0 4px;font-size:11px;line-height:12px}
+.bb{flex:1;overflow:auto;background:#fff;padding:4px;margin:2px;border:2px solid;border-color:#808080 #fff #fff #808080;font:14px "Times New Roman",Times,serif;min-height:0}
+.bb:focus{outline:none}
+.tw table{border-collapse:collapse;width:100%}
+.tw td,.tw th{border:1px solid #000;padding:2px 4px;min-width:40px;height:22px}
+.tw th{background:#c0c0c0}
+.tb{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:4px}
+.tb button{font-size:11px;min-height:19px;padding:0 4px}
+.bb img{max-width:100%;display:block}
+.bb audio{width:100%}
+.empty{color:#808080;font-style:italic}
+#status{display:flex;gap:3px;margin-top:3px;flex:none}
+#status div{padding:2px 6px;border:1px solid;border-color:#808080 #fff #fff #808080}
+#status #st{flex:1}
+dialog{padding:0;border:2px solid;border-color:#fff #404040 #404040 #fff;background:#c0c0c0;box-shadow:2px 2px 0 #000;min-width:260px}
+dialog::backdrop{background:rgba(0,0,0,.25)}
+dialog .body{padding:10px;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+dialog .ok{padding:0 10px 10px;text-align:right}
+::-webkit-scrollbar{width:16px;height:16px}
+::-webkit-scrollbar-track{background:repeating-conic-gradient(#c0c0c0 0 25%,#fff 0 50%) 0 0/2px 2px}
+::-webkit-scrollbar-thumb{background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff}
+::-webkit-scrollbar-button{background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;height:16px;width:16px}
+#tog{display:none}
+@media(max-width:760px){#side{position:absolute;z-index:50;top:70px;bottom:40px;left:8px;display:none}#side.show{display:flex}#tog{display:inline-block}#page{min-width:700px}}
+@media print{body{background:#fff;padding:0}.bar,#side,.title,#status{display:none}#scroll{overflow:visible}}
+</style>
+</head>
+<body>
+<div id="win" class="rs">
+  <div class="title"><img src="icon.svg" alt=""><span>Ajanda 97 - Kişisel Defter</span><button id="net" title="Bağlantı durumu">Çevrimiçi</button></div>
+  <div class="bar">
+    <button id="tog">Arşiv</button>
+    <button id="prev" title="Önceki gün">&#9668;</button>
+    <button id="today">Bugün</button>
+    <button id="next" title="Sonraki gün">&#9658;</button>
+    <input type="date" id="pick" aria-label="Tarih seç">
+    <span class="sep"></span>
+    <b>Ekle:</b>
+    <button data-add="t">Metin</button><button data-add="g">Tablo</button><button data-add="i">Resim</button><button data-add="a">Ses</button>
+    <span class="sep"></span>
+    <label>Kâğıt <select id="paper"><option value="line">Çizgili</option><option value="grid">Kareli</option><option value="plain">Düz</option></select></label>
+    <label>Sayfa <input type="color" id="pc"></label>
+    <label>Masaüstü <input type="color" id="dc" value="#008080"></label>
+    <span class="sep"></span>
+    <button id="exp">Yedekle</button><button id="imp">Geri yükle</button><button id="prt">Yazdır</button><button id="del">Sayfayı sil</button>
+    <input type="file" id="impf" accept=".json" hidden>
+  </div>
+  <div class="bar" id="fmt">
+    <b>Metin:</b>
+    <button data-c="bold"><b>K</b></button><button data-c="italic"><i>E</i></button><button data-c="underline"><u>A</u></button>
+    <button data-c="insertUnorderedList">&bull; Liste</button><button data-c="insertOrderedList">1. Liste</button>
+    <select id="ff"><option value="Times New Roman">Times New Roman</option><option value="Arial">Arial</option><option value="Courier New">Courier New</option><option value="Comic Sans MS">Comic Sans MS</option><option value="Impact">Impact</option><option value="Georgia">Georgia</option></select>
+    <select id="fs"><option value="2">Küçük</option><option value="3" selected>Normal</option><option value="5">Büyük</option><option value="7">Çok büyük</option></select>
+    <label>Renk <input type="color" id="fc" value="#000080"></label>
+    <label>Vurgu <input type="color" id="hc" value="#ffff00"></label>
+  </div>
+  <div id="main">
+    <div id="side" class="rs">
+      <h3>Arşiv</h3>
+      <input type="search" id="q" placeholder="Arşivde ara...">
+      <div id="tree" class="sk"></div>
+    </div>
+    <div id="scroll" class="sk"><div id="page" class="paper"></div></div>
+  </div>
+  <div id="status"><div id="st" class="sk">Hazır</div><div id="cnt" class="sk">0 sayfa</div></div>
+</div>
+
+<dialog id="cfg">
+  <div class="title"><span>Blok özellikleri</span></div>
+  <div class="body">
+    <label for="c-bg">Zemin</label><input type="color" id="c-bg">
+    <label for="c-fg">Yazı rengi</label><input type="color" id="c-fg">
+    <label for="c-ff">Yazı tipi</label><select id="c-ff"><option value="">Varsayılan</option><option>Times New Roman</option><option>Arial</option><option>Courier New</option><option>Comic Sans MS</option><option>Impact</option><option>Georgia</option></select>
+    <label for="c-fs">Boyut (px)</label><input type="number" id="c-fs" min="8" max="72" value="14" style="width:70px">
+    <label for="c-bd">Çerçeve</label><select id="c-bd"><option value="">Girintili</option><option value="1px solid #000">İnce çizgi</option><option value="3px double #000080">Çift çizgi</option><option value="2px dashed #800000">Kesikli</option></select>
+    <label for="c-w">Genişlik</label><input type="number" id="c-w" min="120" step="10" style="width:70px">
+    <label for="c-h">Yükseklik</label><input type="number" id="c-h" min="60" step="10" style="width:70px">
+  </div>
+  <div class="ok"><button id="c-ok">Tamam</button></div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// ---- Veritabanı (IndexedDB, tamamen cihazda) ----
+const DB=new Promise((r,j)=>{const q=indexedDB.open('ajanda97',1);q.onupgradeneeded=()=>q.result.createObjectStore('pages',{keyPath:'date'});q.onsuccess=()=>r(q.result);q.onerror=j});
+const tx=async(m,f)=>{const db=await DB;return new Promise((res,rej)=>{const t=db.transaction('pages',m);const rq=f(t.objectStore('pages'));t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error)})};
+const getP=d=>tx('readonly',s=>s.get(d)), putP=p=>tx('readwrite',s=>s.put(p)), allP=()=>tx('readonly',s=>s.getAll()), delP=d=>tx('readwrite',s=>s.delete(d));
+// ---- Yardımcılar ----
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const D=k=>new Date(k+'T12:00');
+const fmt=k=>D(k).toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const shift=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return key(d)};
+const TITLES={t:'Metin',g:'Tablo',i:'Resim',a:'Ses Kaydı'};
+let cur,timer,urls=[],z=10,cfgB=null,cfgE=null;
+const get=e=>cur.blocks.find(b=>b.id===e.dataset.id);
+const save=()=>{$('#st').textContent='Kaydediliyor...';clearTimeout(timer);timer=setTimeout(async()=>{await putP(cur);$('#st').textContent='Kaydedildi: '+new Date().toLocaleTimeString('tr-TR');tree()},350)};
+async function openDay(k){
+  let p=await getP(k);
+  if(!p){p={date:k,paper:'line',color:'#fffbd0',blocks:[]};if(k===key(new Date()))await putP(p)}
+  cur=p;render();tree();
+}
+function render(){
+  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+  const pg=$('#page');pg.innerHTML='';pg.className='paper '+cur.paper;pg.style.backgroundColor=cur.color;
+  $('#pick').value=cur.date;$('#paper').value=cur.paper;$('#pc').value=cur.color;
+  document.title='Ajanda 97 - '+fmt(cur.date);
+  cur.blocks.forEach(b=>pg.append(mk(b)));fit();
+}
+const fit=()=>{$('#page').style.minHeight=Math.max(900,...cur.blocks.map(b=>b.y+b.h+200))+'px'};
+function look(e,b){
+  const s=b.s||{},bb=e.querySelector('.bb');
+  bb.style.background=s.bg||'';bb.style.color=s.fg||'';bb.style.fontFamily=s.ff||'';bb.style.fontSize=s.fs?s.fs+'px':'';
+  e.style.border=s.bd||'';
+}
+function mk(b){
+  const e=document.createElement('div');e.className='blk';e.dataset.id=b.id;
+  e.style.cssText=`left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;
+  e.innerHTML=`<div class="bt"><span>${TITLES[b.type]}</span><i><button data-a="cfg" title="Özellikler">&#9881;</button><button data-a="del" title="Sil">&times;</button></i></div><div class="bb"></div>`;
+  const bb=e.querySelector('.bb');
+  if(b.type==='t'){bb.contentEditable=true;bb.innerHTML=b.html||'';bb.oninput=()=>{b.html=bb.innerHTML;save()}}
+  if(b.type==='g'){
+    bb.innerHTML='<div class="tb"><button data-t="r+">+Satır</button><button data-t="r-">-Satır</button><button data-t="c+">+Sütun</button><button data-t="c-">-Sütun</button></div><div class="tw"></div>';
+    const tw=bb.querySelector('.tw');
+    tw.innerHTML=b.html||'<table><tr><th>Başlık 1</th><th>Başlık 2</th><th>Başlık 3</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>';
+    const ed=()=>tw.querySelectorAll('td,th').forEach(c=>c.contentEditable=true);ed();
+    const sv=()=>{b.html=tw.innerHTML;save()};tw.oninput=sv;
+    bb.querySelector('.tb').onclick=ev=>{const a=ev.target.dataset.t;if(!a)return;const t=tw.querySelector('table'),rows=t.rows;
+      if(a==='r+'){const r=rows[rows.length-1].cloneNode(true);r.querySelectorAll('td,th').forEach(c=>c.textContent='');t.tBodies[0].append(r)}
+      if(a==='r-'&&rows.length>1)rows[rows.length-1].remove();
+      if(a==='c+')[...rows].forEach((r,i)=>r.append(document.createElement(i?'td':'th')));
+      if(a==='c-'&&rows[0].cells.length>1)[...rows].forEach(r=>r.deleteCell(-1));
+      ed();sv()};
+  }
+  if(b.type==='i'){
+    if(b.blob){const u=URL.createObjectURL(b.blob);urls.push(u);bb.innerHTML=`<img src="${u}" alt="Eklenen resim">`}
+    else{bb.innerHTML='<p class="empty">Henüz resim yok.</p><button data-a="file">Resim seç...</button>'}
+  }
+  if(b.type==='a'){
+    if(b.blob){const u=URL.createObjectURL(b.blob);urls.push(u);bb.innerHTML=`<audio controls src="${u}"></audio><div class="tb" style="margin-top:4px"><button data-a="rec">&#9679; Yeniden kaydet</button></div>`}
+    else bb.innerHTML='<p class="empty" id="msg">Kayıt için düğmeye bas.</p><button data-a="rec">&#9679; Kayda başla</button>';
+  }
+  look(e,b);return e;
+}
+// ---- Blok işlemleri ----
+$('#page').addEventListener('click',async ev=>{
+  const btn=ev.target.closest('button[data-a]');if(!btn)return;
+  const e=btn.closest('.blk'),b=get(e),a=btn.dataset.a;
+  if(a==='del'){if(confirm('Bu blok silinsin mi?')){cur.blocks=cur.blocks.filter(x=>x!==b);e.remove();save();fit()}}
+  if(a==='cfg'){cfgB=b;cfgE=e;const s=b.s||{};
+    $('#c-bg').value=s.bg||'#ffffff';$('#c-fg').value=s.fg||'#000000';$('#c-ff').value=s.ff||'';$('#c-fs').value=s.fs||14;$('#c-bd').value=s.bd||'';$('#c-w').value=b.w;$('#c-h').value=b.h;$('#cfg').showModal()}
+  if(a==='file'){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{b.blob=f.files[0];e.replaceWith(mk(b));save()};f.click()}
+  if(a==='rec'){
+    const msg=e.querySelector('.bb');
+    if(btn.recorder){btn.recorder.stop();return}
+    try{
+      const st=await navigator.mediaDevices.getUserMedia({audio:true}),r=new MediaRecorder(st),ch=[];
+      btn.recorder=r;btn.innerHTML='&#9632; Durdur';
+      r.ondataavailable=x=>ch.push(x.data);
+      r.onstop=()=>{st.getTracks().forEach(t=>t.stop());b.blob=new Blob(ch,{type:r.mimeType});e.replaceWith(mk(b));save()};
+      r.start();
+    }catch(err){alert('Mikrofona erişilemedi. Tarayıcı iznini kontrol edin.')}
+  }
+});
+$('#c-ok').onclick=()=>{
+  const b=cfgB,e=cfgE;
+  b.s={bg:$('#c-bg').value,fg:$('#c-fg').value,ff:$('#c-ff').value,fs:+$('#c-fs').value,bd:$('#c-bd').value};
+  b.w=+$('#c-w').value||b.w;b.h=+$('#c-h').value||b.h;e.style.width=b.w+'px';e.style.height=b.h+'px';
+  look(e,b);$('#cfg').close();save();fit();
+};
+$$('[data-add]').forEach(x=>x.onclick=()=>{
+  const t=x.dataset.add,n=cur.blocks.length%8;
+  const b={id:Date.now()+'',type:t,x:20+n*26,y:20+n*26,w:t==='g'?380:300,h:t==='t'?170:t==='g'?190:t==='i'?230:110};
+  cur.blocks.push(b);const e=mk(b);e.style.zIndex=++z;$('#page').append(e);save();fit();
+  if(t==='t')e.querySelector('.bb').focus();
+});
+// sürükleme
+$('#page').addEventListener('pointerdown',ev=>{
+  const h=ev.target.closest('.bt');if(!h||ev.target.closest('button'))return;
+  const e=h.parentElement,b=get(e),sx=ev.clientX-b.x,sy=ev.clientY-b.y;
+  e.style.zIndex=++z;h.setPointerCapture(ev.pointerId);
+  h.onpointermove=m=>{b.x=Math.max(0,m.clientX-sx);b.y=Math.max(0,m.clientY-sy);e.style.left=b.x+'px';e.style.top=b.y+'px'};
+  h.onpointerup=()=>{h.onpointermove=h.onpointerup=null;save();fit()};
+});
+// yeniden boyutlandırma
+$('#page').addEventListener('pointerup',()=>{let ch=0;$$('.blk').forEach(e=>{const b=get(e);if(b&&(Math.abs(b.w-e.offsetWidth)>1||Math.abs(b.h-e.offsetHeight)>1)){b.w=e.offsetWidth;b.h=e.offsetHeight;ch=1}});if(ch){save();fit()}});
+// ---- Metin biçimlendirme ----
+const ex=(c,v)=>document.execCommand(c,false,v);
+$$('#fmt button').forEach(x=>{x.onmousedown=e=>e.preventDefault();x.onclick=()=>ex(x.dataset.c)});
+$('#ff').onchange=e=>ex('fontName',e.target.value);
+$('#fs').onchange=e=>ex('fontSize',e.target.value);
+$('#fc').oninput=e=>ex('foreColor',e.target.value);
+$('#hc').oninput=e=>ex('hiliteColor',e.target.value);
+// ---- Sayfa ayarları ve gezinme ----
+$('#paper').onchange=e=>{cur.paper=e.target.value;$('#page').className='paper '+cur.paper;save()};
+$('#pc').oninput=e=>{cur.color=e.target.value;$('#page').style.backgroundColor=cur.color;save()};
+$('#dc').oninput=e=>{document.body.style.background=e.target.value;try{localStorage.dc=e.target.value}catch(_){}};
+try{if(localStorage.dc){document.body.style.background=localStorage.dc;$('#dc').value=localStorage.dc}}catch(_){}
+$('#prev').onclick=()=>openDay(shift(cur.date,-1));
+$('#next').onclick=()=>openDay(shift(cur.date,1));
+$('#today').onclick=()=>openDay(key(new Date()));
+$('#pick').onchange=e=>e.target.value&&openDay(e.target.value);
+$('#prt').onclick=()=>print();
+$('#tog').onclick=()=>$('#side').classList.toggle('show');
+$('#del').onclick=async()=>{if(!confirm(fmt(cur.date)+' sayfası arşivden silinsin mi?'))return;await delP(cur.date);openDay(key(new Date()))};
+// ---- Arşiv ----
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.toLowerCase()};
+async function tree(){
+  const q=$('#q').value.trim().toLowerCase(),all=(await allP()).sort((a,b)=>b.date.localeCompare(a.date));
+  $('#cnt').textContent=all.length+' sayfa';
+  const list=q?all.filter(p=>fmt(p.date).toLowerCase().includes(q)||p.blocks.some(b=>plain(b.html).includes(q))):all;
+  const groups={};list.forEach(p=>(groups[p.date.slice(0,7)]??=[]).push(p));
+  const t=$('#tree');t.innerHTML='';
+  if(!list.length)t.innerHTML='<p class="empty">Sayfa bulunamadı.</p>';
+  Object.entries(groups).forEach(([m,ps],i)=>{
+    const d=document.createElement('details');d.open=q||m===cur.date.slice(0,7);
+    d.innerHTML=`<summary>${D(m+'-01').toLocaleDateString('tr-TR',{month:'long',year:'numeric'})} (${ps.length})</summary>`;
+    ps.forEach(p=>{const b=document.createElement('button');b.className='it'+(p.date===cur.date?' on':'');
+      b.textContent=D(p.date).toLocaleDateString('tr-TR',{day:'numeric',weekday:'short'})+(p.blocks.length?'  ['+p.blocks.length+']':'');
+      b.onclick=()=>{openDay(p.date);$('#side').classList.remove('show')};d.append(b)});
+    t.append(d);
+  });
+}
+$('#q').oninput=tree;
+// ---- Yedekle / Geri yükle ----
+const b2u=b=>new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(b)});
+$('#exp').onclick=async()=>{
+  const all=await allP();for(const p of all)for(const b of p.blocks)if(b.blob)b.blob=await b2u(b.blob);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(all)],{type:'application/json'}));a.download='ajanda97-yedek-'+key(new Date())+'.json';a.click();
+};
+$('#imp').onclick=()=>$('#impf').click();
+$('#impf').onchange=async e=>{
+  try{const all=JSON.parse(await e.target.files[0].text());
+    for(const p of all){for(const b of p.blocks)if(typeof b.blob==='string')b.blob=await (await fetch(b.blob)).blob();await putP(p)}
+    alert(all.length+' sayfa geri yüklendi.');openDay(cur.date)}catch(_){alert('Yedek dosyası okunamadı.')}
+  e.target.value='';
+};
+// ---- Çevrimdışı / PWA ----
+const net=()=>$('#net').textContent=navigator.onLine?'Çevrimiçi':'Çevrimdışı';
+addEventListener('online',net);addEventListener('offline',net);net();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>$('#st').textContent='Çevrimdışı kullanıma hazır').catch(()=>{});
+// Yeni güne geçildiyse bugünün sayfasını otomatik oluştur
+let lastDay=key(new Date());
+setInterval(async()=>{const k=key(new Date());if(k!==lastDay){const wasToday=cur.date===lastDay;lastDay=k;if(wasToday)openDay(k);else tree()}},30000);
+openDay(key(new Date()));
+</script>
+</body>
+</html>
